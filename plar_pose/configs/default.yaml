@@ -1,0 +1,151 @@
+seed: 42
+variant: Full
+camera: null
+shell_geometry: null
+template_bank: null
+allow_provisional_geometry: false
+require_roi_isolation_certificate: true
+preparation:
+  reference_padding_px: 8
+offline_tag:
+  family: tag36h11
+  expected_ids: [0, 1, 2, 3]
+  scales: [1.0, 0.5, 0.25]
+  max_reprojection_rms_px: 2.0
+  ambiguity_rms_gap_px: 0.2
+  ambiguity_rotation_deg: 3.0
+detector:
+  weights: null
+  weights_sha256: null
+  conf: 0.25
+  iou: 0.7
+  imgsz: 640
+  device: '0'
+  expansion: 1.05
+features:
+  nfeatures: 3500
+  nOctaveLayers: 3
+  contrastThreshold: 0.04
+  edgeThreshold: 10
+  sigma: 1.6
+  equalize_hist: false
+  descriptor_support_radius_factor: 3.0
+matching:
+  ratio: 0.75
+  mutual: true
+  distance_scale: 512.0
+  min_matches: 8
+  filter_models: [homography]
+  ransac_threshold_px: 3.0
+  max_iters: 2000
+  confidence: 0.995
+  min_inliers: 6
+  min_inlier_ratio: 0.5
+  min_coverage: 0.08
+  grid: [3, 3]
+  min_occupied_grids: 3
+  min_eigen_ratio: 0.001
+initialization:
+  multi_template: true
+  multi_hypothesis: true
+  max_templates: 5
+  max_hypotheses: 20
+  min_depth_mm: 1.0
+  max_depth_mm: 10000.0
+  max_view_angle_deg: 85.0
+contours:
+  enabled: true
+  canny: [60, 160]
+  gaussian_sigma: 1.0
+  corridor_px: 12.0
+  gradient_angle_deg: 35.0
+  support_distance_px: 5.0
+  min_support_fraction: 0.3
+  min_supported_segments: 2
+  sample_spacing_mm: 2.0
+  line_enabled: true
+  min_line_length_px: 20.0
+  line_angle_deg: 15.0
+  line_distance_px: 8.0
+optimization:
+  enabled: true
+  point_weight: 1.0
+  contour_weight: 0.5
+  line_weight: 0.2
+  geometry_weight: 1.0
+  point_sigma_px: 1.5
+  contour_sigma_px: 2.0
+  line_sigma_px: 2.0
+  geometry_depth_sigma_mm: 1.0
+  geometry_normal_sigma: 0.1
+  loss: huber
+  f_scale: 1.0
+  max_nfev: 80
+  finite_difference: 3-point
+  max_point_rms_px: 8.0
+uncertainty:
+  enabled: true
+  repeats: 6
+  min_successful: 3
+  point_noise_sigma_px: 0.5
+  edge_shift_sigma_px: 0.5
+  bootstrap: true
+  max_candidates: 6
+  max_nfev: 25
+reliability:
+  ranking: alignment_risk
+  rejection: true
+  calibration_artifact: null
+  ambiguity_score_margin: 0.25
+  hypothesis_point_error_margin_px: 1.0
+  duplicate_center_mm: 0.25
+  duplicate_rotation_deg: 0.5
+  disagreement_center_mm: 2.0
+  disagreement_normal_deg: 3.0
+  disagreement_direction_deg: 5.0
+  diagnostic_scales:
+    point_error: 3.0
+    contour_error: 4.0
+    line_error: 4.0
+    center_uncertainty_mm: 2.0
+    normal_uncertainty_deg: 3.0
+  diagnostic_weights:
+    point_error: 1.0
+    contour_error: 0.3
+    line_error: 0.2
+    outlier_fraction: 1.0
+    uncovered_fraction: 1.0
+    center_uncertainty_mm: 1.0
+    normal_uncertainty_deg: 1.0
+    degeneracy: 1.0
+    hypothesis_disagreement: 0.5
+calibration:
+  alignment_tolerances:
+    center_mm: null
+    normal_deg: null
+    direction_deg: null
+    tool_point_mm: null
+  min_fit_images: 20
+  min_threshold_images: 20
+  l2: 1.0
+  max_empirical_false_acceptance_rate: 0.05
+  min_accepted_validation: 5
+variants:
+  B1:
+    initialization: {multi_template: false, multi_hypothesis: false}
+    contours: {enabled: false, line_enabled: false}
+    optimization: {enabled: false}
+    uncertainty: {enabled: false}
+    reliability: {ranking: reprojection, rejection: false}
+  B2:
+    initialization: {multi_template: true, multi_hypothesis: true}
+    contours: {enabled: false, line_enabled: false}
+    uncertainty: {enabled: false}
+    reliability: {ranking: reprojection, rejection: false}
+  B3:
+    contours: {enabled: true, line_enabled: true}
+    uncertainty: {enabled: false}
+    reliability: {ranking: reprojection, rejection: false}
+  B4:
+    reliability: {ranking: alignment_risk, rejection: false}
+  Full: {}
