@@ -17,7 +17,7 @@ The tests synthesize reference and query images locally and exercise metric pose
 
 ## Run on prepared crops
 
-Obtain the crop manifest, calibration, shell geometry, both registered template banks, and offline ground truth from the paper's corresponding author. Place local inputs under `private_inputs/`. The estimator reads unresized and unrotated crops with their offsets on the calibrated sensor grid.
+Obtain the crop manifest, calibration, shell geometry, the registered and fallback template banks, and offline ground truth from the paper's corresponding author. Place local inputs under `private_inputs/`. The estimator reads unresized and unrotated crops with their offsets on the calibrated sensor grid.
 
 ```sh
 mkdir -p results
