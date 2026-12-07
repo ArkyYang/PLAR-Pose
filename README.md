@@ -52,3 +52,7 @@ Dependencies are installed separately from `requirements.txt`. This repository d
 | SciPy | [BSD 3-Clause and bundled components](https://github.com/scipy/scipy/blob/v1.15.2/LICENSE.txt) |
 | PyYAML | [MIT](https://github.com/yaml/pyyaml/blob/6.0.2/LICENSE) |
 | OpenCV headless wheel | [MIT packaging scripts, Apache 2.0 OpenCV, and wheel component notices](https://pypi.org/project/opencv-contrib-python-headless/4.12.0.88/#licensing) |
+
+## Project license
+
+The original project code is released under the [MIT License](LICENSE).
